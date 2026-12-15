@@ -103,10 +103,26 @@
       </main>
       <footer style="text-align:center;padding:16px 0 4px;font-size:12px;color:#64748b;">
         <div>👋 <a href="https://herman917.github.io/herman-home/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">https://herman917.github.io/herman-home/</a></div>
-        <div style="margin-top:4px;">在線人數: 1028</div>
+        <div style="margin-top:4px;">在線人數: 1028 ｜ 瀏覽次數: <span id="visitCountVal">--</span></div>
       </footer>
     </div>
 
     <script src="app.js"></script>
+    <script>
+      (function recordPageVisit() {
+        const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyHs9OjJ9xWq92qXpXhTWwlvGhbi77CUK9EoCWVsPdKxpbwBpyZ8p4Sg4VeD1er_LGE/exec'
+        const WORK_URL = 'https://herman917.github.io/CoinRotation/'
+        const WORK_NAME = '硬幣滾動悖論模擬器'
+        const el = document.getElementById('visitCountVal')
+        fetch(`${GAS_ENDPOINT}?action=visit&url=${encodeURIComponent(WORK_URL)}&name=${encodeURIComponent(WORK_NAME)}`)
+          .then((res) => res.json())
+          .then((data) => {
+            if (el && data && data.ok && data.count !== undefined) {
+              el.textContent = Number(data.count).toLocaleString()
+            }
+          })
+          .catch(() => {})
+      })()
+    </script>
   </body>
 </html>
